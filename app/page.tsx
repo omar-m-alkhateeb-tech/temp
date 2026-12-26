@@ -50,10 +50,10 @@ export default function Home() {
           >
             Swap ⇄
           </button>
-              <TempGauge celsius={celsiusForGauge} />
+              
 
         </div>
-
+<TempGauge celsius={celsiusForGauge} />
         <div className="rounded-xl bg-slate-950/60 border border-white/10 p-5 text-center">
           <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">Converted Result</p>
           <p className="text-4xl font-extrabold text-sky-300">
