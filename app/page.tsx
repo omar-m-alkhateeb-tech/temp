@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-
+import TempGauge from './ui/Temp'
 export default function Home() {
   const [value, setValue] = useState<string>('25');
   const [mode, setMode] = useState<'C_TO_F' | 'F_TO_C'>('C_TO_F');
@@ -17,6 +17,13 @@ export default function Home() {
     setMode((m) => (m === 'C_TO_F' ? 'F_TO_C' : 'C_TO_F'));
     if (result !== null) setValue(result.toFixed(2));
   };
+  const celsiusForGauge = isValid
+  ? mode === 'C_TO_F'
+   ? num
+   : result!
+  : 0;
+
+{/* Reusable Gauge Component */}
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 flex items-center justify-center p-6">
@@ -43,6 +50,8 @@ export default function Home() {
           >
             Swap ⇄
           </button>
+              <TempGauge celsius={celsiusForGauge} />
+
         </div>
 
         <div className="rounded-xl bg-slate-950/60 border border-white/10 p-5 text-center">
